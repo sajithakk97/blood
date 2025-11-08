@@ -1,0 +1,16 @@
+<h2>Edit Job</h2>
+<form method="post" action="{% url 'edit_job' job.id %}">
+    {% csrf_token %}
+    <input type="text" name="title" value="{{ job.title }}" placeholder="Job Title" required><br>
+    <textarea name="description" placeholder="Job Description">{{ job.description }}</textarea><br>
+    <textarea name="requirements" placeholder="Requirements">{{ job.requirements }}</textarea><br>
+    <input type="number" name="salary" value="{{ job.salary }}" placeholder="Salary"><br>
+    <input type="text" name="location" value="{{ job.location|default:employer.location }}" placeholder="Location"><br>
+    <select name="job_type">
+        <option value="Full-Time" {% if job.job_type == "Full-Time" %}selected{% endif %}>Full-Time</option>
+        <option value="Part-Time" {% if job.job_type == "Part-Time" %}selected{% endif %}>Part-Time</option>
+        <option value="Contract" {% if job.job_type == "Contract" %}selected{% endif %}>Contract</option>
+        <option value="Internship" {% if job.job_type == "Internship" %}selected{% endif %}>Internship</option>
+    </select><br><br>
+    <button type="submit">Update Job</button>
+</form>

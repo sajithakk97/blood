@@ -1,0 +1,48 @@
+<form method="post" action="{% url 'edit_profile' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if user %}
+    <input type="text" name="first_name" placeholder="First name" value="{{user.first_name}}">
+    <input type="text" name="last_name" placeholder="Last name" value="{{user.last_name}}" >
+    <input type="text" name="user_name" placeholder="User name" value="{{user.username}}">
+    <input type="email" name="email" placeholder="Email" value="{{user.email}}"><br><br>
+
+
+
+    {% if user.role == 'seeker' %}
+        {% if data %}
+            <h3>Job Seeker Profile</h3>
+            <input type="file" name="profile_image" accept="image/*" >
+            <button type="submit">Upload Image</button><br><br>
+            <input type="text" name="education" placeholder="Education" value="{{ data.education }}">
+            <textarea name="skills"placeholder="Skills by comma seperated" >{{data.skills }}</textarea>
+            <input type="number" name="experience" placeholder="experience in years" value="{{ data.experience }}">
+            <input type="text" name="location" placeholder="Location" value="{{ data.location }}"><br><br><br>
+            <input type="file" name="resume" accept=".pdf,.doc,.docx" >
+            <button type="submit">Upload Resume</button><br>
+        {% else %}
+            <h3>No seeker data available.</h3>
+        {% endif %}
+
+
+
+    <!--Employe's Profile-->
+    {% elif user.role == 'employer' %}
+        {% if data %}
+            <h3>Employer Profile</h3>
+            <input type="text" name="company_name" placeholder="COmpany name" value="{{data.company_name}}"><br>
+            <input type="text" name="industry" placeholder=" industry" value="{{data.industry}}"><br>
+            <input type="text" name="website"  placeholder="website" value="{{data.website}}"><br>
+            <input type="text" name="location"  placeholder="Location" value="{{data.location}}"><br>
+            <textarea name="company_description" placeholder="company_description">{{data.company_description}}</textarea><br>
+            
+            
+            {% else %}
+            <h3>No employer data available.</h3>
+        {% endif %}
+    {% endif %}
+
+    {% endif %}
+    
+    <button>Edit Profile</button>
+    
+</form>

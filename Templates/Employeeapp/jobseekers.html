@@ -1,0 +1,33 @@
+<form action="{% url 'search_candidate' %}" method="post">
+    {% csrf_token %}
+    <input type="text" placeholder="Enter location or skills or education" name="search_data">
+    <button type="submit">Search</button>
+</form>
+<table>
+    <tr><th>Sl.No</th>
+        <th>Username</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Location</th>
+        <th>Education</th>
+        <th>Skills</th>
+        <th>Resume</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{user.user.username}}</td>
+        <td>{{user.user.first_name}}</td>
+        <td>{{user.user.last_name}}</td>
+        <td>{{user.user.email}}</td>
+        <td>{{user.location}}</td>
+        <td>{{user.education}}</td>
+        <td>{{user.skills}}</td>
+        <td>{% if user.resume %}
+                Resume: <a href="{{ user.resume.url }}" >Resume {{user.user.username}}</a><br>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    

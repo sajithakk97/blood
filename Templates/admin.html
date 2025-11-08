@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h2>Welcome to Admin Dashboard</h2>
+    <ul>
+        <li><a href="{% url 'users' %}">Manage Users</a></li>
+        <li><a href="{% url 'manage_employer'%}">Approve/Reject Employers</a></li>
+        <li><a href="">Monitor Jobs</a></li>
+        <li><a href="">Monitor Applications</a></li>
+        <li><a href="">Reports & Analytics</a></li>
+        <li><a href="{% url 'logout' %}">logout</a></li>
+        <li><a href="{% url 'profile' %}">profile</a></li>
+
+    </ul>
+</body>
+</html>

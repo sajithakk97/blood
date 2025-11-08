@@ -1,0 +1,11 @@
+
+{% if employer %}
+  company_name:{{employer.company_name}}<br>
+  industry:{{employer.industry}}<br>
+  website:{{employer.website}}<br>
+  location: {{employer.location}}<br>
+  company_description :{{employer.company_description}}
+ 
+{% endif %}
+<br><br>
+<a href="{% url 'post_job' %}">post job</a>

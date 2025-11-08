@@ -1,0 +1,18 @@
+<h2>Applied jobs</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Job</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td>{{job.job.title}}</td>
+            <td>{{job.status}}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,43 @@
+<h2>Users</h2>
+<a href="{% url 'create_users' %}"><button type="submit">Add users</button><br></a>
+<table>
+    <tr><th>Sl.No</th>
+        <th>Username</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+    {% for user in users %}
+    <tr>
+        <td><a href="{% url 'user_details' user.id %}">{{forloop.counter}}</a></td>
+        <td>{{user.username}}</td>
+        <td>{{user.first_name}}</td>
+        <td>{{user.last_name}}</td>
+        <td>{{user.role}}</td>
+        <td>{{user.email}}</td>
+        <td>
+            <a href="{% url 'edit_users' id=user.id %}">Edit</a>
+            <a href="{% url 'delete_users' id=user.id %}">Delete</a></td>
+
+    </tr>
+    {% empty %}
+  <tr>
+    <td colspan="6">No users found.</td>
+  </tr>
+    {% endfor %}
+</table>
+<div style="margin-top:15px;">
+  {% if users.has_previous %}
+    <a href="?page=1">First</a>
+    <a href="?page={{ users.previous_page_number }}">Previous</a>
+  {% endif %}
+
+  <span>Page {{ users.number }} of {{ users.paginator.num_pages }}</span>
+
+  {% if users.has_next %}
+    <a href="?page={{ users.next_page_number }}">Next</a>
+    <a href="?page={{ users.paginator.num_pages }}">Last</a>
+  {% endif %}
+</div>

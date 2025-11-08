@@ -1,0 +1,9 @@
+<h2>My Posted Jobs</h2>
+<ul>
+{% for job in jobs %}
+    <li>{{ job.title }} - {{ job.location }} ({{ job.job_type }})-- <a href="{% url 'edit_job' job.id %}">Edit job</a> <a href="{% url 'delete_job' job.id %}">Delete job</a> </li>
+{% empty %}
+    <li>No jobs posted yet.</li>
+{% endfor %}
+</ul>
+<a href="{% url 'post_job' %}">+ Post a Job</a>

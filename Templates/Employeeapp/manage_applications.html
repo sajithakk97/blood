@@ -1,0 +1,55 @@
+<h2>Manage Applications</h2>
+
+{% if applications %}
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Job Title</th>
+    <th>Candidate</th>
+    <th>Resume</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for app in applications %}
+  <tr>
+    <td>{{ app.job.title }}</td>
+    <td>{{ app.seeker.user.first_name }} {{ app.seeker.user.last_name }}</td>
+    <td>
+      {% if app.seeker.resume %}
+        <a href="{{ app.seeker.resume.url }}" target="_blank">View Resume</a>
+        <a href="{{ app.seeker.resume.url }}" download>Download Resume</a>
+
+      {% else %}
+        No Resume
+      {% endif %}
+    </td>
+    <td>{{ app.status }}</td>
+    <td>
+      <form method="post" action="{% url 'application_status' id=app.id %}">
+        {% csrf_token %}
+            {% if app.status == "Applied" %}
+              <input type="submit" name="status" value="Shortlisted">
+              <input type="submit" name="status" value="Rejected">
+
+            {% endif %}
+
+            {% if app.status == "Shortlisted" %}
+              <input type="submit" name="status" value="Hired">
+              <input type="submit" name="status" value="Rejected">
+            {% endif %}
+
+            {% if app.status == "Rejected" %}
+              <input type="submit" name="status" value="Shortlisted">
+            {% endif %}
+            {% if app.status == "Hired" %}
+              <input type="submit" name="status" value="Shortlisted">
+              <input type="submit" name="status" value="Rejected">
+            {% endif %}
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+  <p>No applications found.</p>
+{% endif %}

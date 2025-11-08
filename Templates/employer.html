@@ -1,0 +1,36 @@
+<h2>Employers Approval</h2>
+
+{% if employers %}
+<table border="1">
+  <tr>
+    <th>Company</th>
+    <th>Owner</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  {% for emp in employers %}
+  <tr>
+    <td>{{ emp.company_name }}</td>
+    <td>{{ emp.user.username }}</td>
+    <td>{{emp.approved}}</td>
+    <td>
+        <form method="post" action="{% url 'set_status' emp.id %}">
+            {% csrf_token %}
+            {% if emp.approved == "pending" %}
+                <input type="submit" name="status" value="Accept">
+                <input type="submit" name="status" value="Reject">
+            {% elif emp.approved == "accepted" %}
+                <input type="submit" name="status" value="Reject">
+            {% else %}
+                <input type="submit" name="status" value="Accept">
+            {% endif %}
+        </form>
+
+        
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+  <p style="color:red;">{{ msg }}</p>
+{% endif %}

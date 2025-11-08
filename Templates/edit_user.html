@@ -1,0 +1,17 @@
+<form action="{% url 'edit_users' id=user.id %}" method="post">
+    {% csrf_token %}
+    {% if user %}
+    <input type="text" name="first_name"  value="{{user.first_name}}">
+    <input type="text" name="last_name" value="{{user.last_name}}">
+    <input type="text" name="username" value="{{user.username}}">
+    <input type="email" name="email"  value="{{user.email}}"><br><br>
+    <label for="role">Role:</label>
+        <select name="role" id="role">
+            <option value="">Select Role</option>
+            <option value="seeker" {% if user.role == 'seeker' %}selected{% endif %}>Job Seeker</option>
+            <option value="employer" {% if user.role == 'employer' %}selected{% endif %}>Employer</option>
+            <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+        </select><br><br>
+    <button type="submit">Edit</button>
+    {% endif %}
+</form>

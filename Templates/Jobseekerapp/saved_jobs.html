@@ -1,0 +1,19 @@
+<h2>Saved jobs</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Job</th>
+            <th>Location</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td>{{job.job.title}}</td>
+            <td>{{job.job.location}}</td>
+            <td><button>Apply now</button></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
